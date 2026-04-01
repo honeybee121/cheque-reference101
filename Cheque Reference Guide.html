@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cheque Processing: Branch Reference Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #f2f1ee;
+  --surface:  #ffffff;
+  --surf2:    #f8f7f5;
+  --border:   #dedad4;
+  --border2:  #ccc8c0;
+  --ink:      #141414;
+  --ink2:     #3a3a3a;
+  --muted:    #767068;
+  --teal:     #1d5a72;
+  --teal-bg:  #e8f3f7;
+  --teal-mid: #2e7a96;
+  --green:    #1d6640;
+  --green-bg: #e8f5ee;
+  --green-mid:#2a8a55;
+  --amber:    #945200;
+  --amber-bg: #fdf4e6;
+  --amber-mid:#c47000;
+  --red:      #8f2318;
+  --red-bg:   #fdf0ee;
+  --red-mid:  #c0392b;
+  --slate:    #3d4f5c;
+}
+
+body {
+  font-family: 'IBM Plex Sans', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 18px;
+}
+
+.page { max-width: 1060px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+
+/* HEADER */
+.hdr {
+  background: var(--teal);
+  border-radius: 6px;
+  padding: 13px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hdr-title { font-size: 15px; font-weight: 700; color: #fff; }
+.hdr-sub { font-size: 11px; color: #a8ccd8; margin-top: 1px; }
+.hdr-tag { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #a8ccd8; border: 1px solid rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 2px; }
+
+/* WORKSPACE */
+.workspace { display: grid; grid-template-columns: 1fr 268px; gap: 10px; align-items: start; }
+
+/* FLOW PANEL */
+.flow-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.flow-panel-hdr { background: var(--surf2); border-bottom: 1px solid var(--border); padding: 9px 16px; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.flow-inner { padding: 14px 16px; }
+
+/* TYPE SELECTOR */
+.type-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-bottom: 14px; }
+.type-btn { background: var(--surf2); border: 1.5px solid var(--border); border-radius: 5px; padding: 10px 6px 9px; cursor: pointer; text-align: center; font-family: 'IBM Plex Sans', Arial, sans-serif; transition: all 0.13s; }
+.type-btn:hover { background: var(--teal-bg); border-color: var(--teal-mid); }
+.type-btn:hover .tb-label { color: var(--teal); }
+.type-btn.active { background: var(--teal); border-color: var(--teal); }
+.type-btn.active .tb-label { color: #fff; }
+.tb-icon { font-size: 18px; display: block; margin-bottom: 4px; line-height: 1; }
+.tb-label { font-size: 10.5px; font-weight: 600; color: var(--slate); line-height: 1.3; }
+
+/* FLOW */
+.flow-area { min-height: 160px; }
+.flow-placeholder { display: flex; align-items: center; justify-content: center; min-height: 140px; border: 1.5px dashed var(--border2); border-radius: 5px; color: var(--muted); font-size: 12.5px; font-style: italic; text-align: center; padding: 20px; }
+.flow-content { display: none; }
+.flow-content.show { display: block; }
+
+/* CALLOUTS */
+.callout { display: flex; align-items: flex-start; gap: 10px; padding: 9px 12px; border-radius: 4px; margin-bottom: 8px; border-left: 3px solid; }
+.callout.amber { background: var(--amber-bg); border-color: var(--amber-mid); }
+.callout.green  { background: var(--green-bg);  border-color: var(--green-mid); }
+.callout.red    { background: var(--red-bg);    border-color: var(--red-mid); }
+.callout-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+.callout-body { flex: 1; }
+.callout-title { font-size: 12px; font-weight: 700; margin-bottom: 2px; }
+.callout.amber .callout-title { color: var(--amber); }
+.callout.green  .callout-title { color: var(--green); }
+.callout.red    .callout-title { color: var(--red); }
+.callout-text { font-size: 11.5px; color: var(--ink2); line-height: 1.55; }
+
+/* STEPS */
+.steps { display: flex; flex-direction: column; gap: 4px; }
+.step { display: flex; align-items: flex-start; gap: 10px; padding: 8px 10px; border-radius: 4px; border: 1px solid var(--border); background: #fff; cursor: pointer; transition: background 0.1s; }
+.step:hover { background: #fafaf9; }
+.step.done { background: var(--green-bg); border-color: #8ecaaa; }
+.step.no-tick { cursor: default; }
+.step.no-tick:hover { background: inherit; }
+
+.step-num { width: 22px; height: 22px; border-radius: 50%; font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; background: var(--teal); color: #fff; }
+.step.done .step-num { background: var(--green); }
+.step-num.amber { background: var(--amber); }
+.step-num.red   { background: var(--red); }
+.step-num.green { background: var(--green); }
+
+.step-body { flex: 1; }
+.step-tag { display: inline-block; font-size: 9.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 1px 6px; border-radius: 2px; margin-bottom: 3px; }
+.tag-req   { background: #e0eff5; color: var(--teal); }
+.tag-judge { background: var(--amber-bg); color: var(--amber); }
+.tag-stop  { background: var(--red-bg); color: var(--red); }
+
+.step-title { font-size: 12.5px; font-weight: 600; color: var(--ink); line-height: 1.3; margin-bottom: 1px; }
+.step-sub   { font-size: 11.5px; color: var(--ink2); line-height: 1.5; }
+
+.phone-chip { display: inline-block; background: var(--teal); color: #fff; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 3px; margin: 3px 0 0; }
+
+.hold-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 5px 0 3px; }
+.hpill { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 3px; border: 1px solid; }
+.hpill.g { background: var(--green-bg); border-color: #8ecaaa; color: var(--green); }
+.hpill.r { background: var(--red-bg);   border-color: #d8a09a; color: var(--red); }
+
+.inline-note { margin-top: 5px; font-size: 11px; color: var(--ink2); background: var(--teal-bg); border-left: 2px solid var(--teal-mid); padding: 4px 8px; line-height: 1.5; }
+
+.step-check { width: 18px; height: 18px; border: 2px solid var(--border2); border-radius: 3px; flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; }
+.step.done .step-check { border-color: var(--green); background: var(--green); }
+
+.flow-footer { margin-top: 10px; display: flex; justify-content: flex-end; }
+.reset-btn { font-family: 'IBM Plex Sans', Arial, sans-serif; font-size: 11px; color: var(--muted); background: var(--surf2); border: 1px solid var(--border); padding: 4px 12px; border-radius: 3px; cursor: pointer; }
+.reset-btn:hover { color: var(--teal); border-color: var(--teal); }
+
+/* DISCRETION PANEL */
+.disc-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; position: sticky; top: 18px; }
+.disc-panel-hdr { background: var(--amber); padding: 10px 14px; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #fff; }
+.disc-inner { padding: 12px 14px; }
+.disc-item { padding: 9px 0; border-bottom: 1px solid var(--border); }
+.disc-item:last-of-type { border-bottom: none; }
+.di-head { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+.di-body { font-size: 11.5px; color: var(--ink2); line-height: 1.5; }
+.di-eg { margin-top: 4px; font-size: 11px; font-style: italic; color: var(--amber); background: var(--amber-bg); border: 1px solid #e8c87a; padding: 4px 8px; border-radius: 3px; line-height: 1.45; }
+.disc-always { margin-top: 10px; background: var(--teal-bg); border: 1px solid #9ac4d4; border-radius: 4px; padding: 9px 11px; }
+.disc-always .da-label { font-size: 9.5px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--teal); margin-bottom: 4px; }
+.disc-always p { font-size: 11.5px; color: var(--ink2); line-height: 1.55; }
+
+/* INFO ROW */
+.info-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.info-card { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.info-card-hdr { padding: 8px 14px; background: var(--surf2); border-bottom: 1px solid var(--border); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); }
+.info-card-body { padding: 12px 14px; }
+
+ul.check-list { list-style: none; padding: 0; }
+ul.check-list li { font-size: 12px; color: var(--ink2); padding: 4px 0 4px 14px; position: relative; border-bottom: 1px solid var(--border); line-height: 1.5; }
+ul.check-list li:last-child { border-bottom: none; }
+ul.check-list li::before { content: '›'; position: absolute; left: 0; color: var(--teal); font-weight: 700; font-size: 14px; top: 2px; }
+
+.info-block { margin-bottom: 12px; }
+.info-block:last-child { margin-bottom: 0; }
+.info-block-title { font-size: 12px; font-weight: 700; color: var(--teal); margin-bottom: 5px; padding-bottom: 4px; border-bottom: 1px solid var(--border); }
+.info-block p { font-size: 12px; color: var(--ink2); line-height: 1.6; }
+
+table.vtable { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 5px; }
+table.vtable th { background: var(--teal); color: #fff; padding: 5px 8px; text-align: left; font-size: 10.5px; font-weight: 600; }
+table.vtable td { padding: 5px 8px; border-bottom: 1px solid var(--border); color: var(--ink); }
+table.vtable tr:last-child td { border-bottom: none; }
+table.vtable tr:nth-child(even) td { background: var(--surf2); }
+.vc { font-weight: 700; color: var(--teal); }
+
+/* SERVICE STRIP */
+.service-strip { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+.service-hdr { background: var(--green); padding: 9px 16px; font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #fff; }
+.service-grid { display: grid; grid-template-columns: 1fr 1fr; }
+.service-item { display: flex; align-items: flex-start; gap: 10px; padding: 12px 16px; cursor: pointer; border-right: 1px solid var(--border); transition: background 0.1s; }
+.service-item:last-child { border-right: none; }
+.service-item:hover { background: var(--green-bg); }
+.service-item.done { background: #d4f0e0; }
+.svc-check { width: 18px; height: 18px; border: 2px solid #8ecaaa; border-radius: 3px; flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: #fff; }
+.service-item.done .svc-check { background: var(--green); border-color: var(--green); }
+.svc-title { font-size: 12.5px; font-weight: 700; color: var(--green); margin-bottom: 3px; }
+.svc-sub { font-size: 11.5px; color: var(--ink2); line-height: 1.5; }
+
+/* ACCOUNTABILITY */
+.acct-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.acct-card { border-radius: 6px; padding: 14px 16px; border: 1px solid; }
+.acct-card.blue  { background: var(--teal-bg);  border-color: #9ac4d4; }
+.acct-card.green { background: var(--green-bg); border-color: #8ecaaa; }
+.acct-card.amber { background: var(--amber-bg); border-color: #e0c07a; }
+.acct-icon { font-size: 18px; margin-bottom: 7px; display: block; }
+.acct-role { font-size: 12px; font-weight: 700; margin-bottom: 5px; }
+.acct-card.blue  .acct-role { color: var(--teal); }
+.acct-card.green .acct-role { color: var(--green); }
+.acct-card.amber .acct-role { color: var(--amber); }
+.acct-card p { font-size: 12px; color: var(--ink2); line-height: 1.6; }
+
+/* FOOTER */
+.foot { background: var(--teal); border-radius: 4px; padding: 9px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+.foot span { font-size: 11px; color: #a8ccd8; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="hdr">
+    <div>
+      <div class="hdr-title">Cheque Processing: Branch Reference Guide</div>
+      <div class="hdr-sub">Branch Reference Guide for Cheque Processing</div>
+    </div>
+  </div>
+
+  <div class="workspace">
+
+    <div class="flow-panel">
+      <div class="flow-panel-hdr">Select transaction type to begin</div>
+      <div class="flow-inner">
+        <div class="type-grid">
+          <button class="type-btn" onclick="selectType('govcan',this)"><span class="tb-icon">🍁</span><span class="tb-label">Gov of Canada</span></button>
+          <button class="type-btn" onclick="selectType('cppoas',this)"><span class="tb-icon">📋</span><span class="tb-label">CPP / OAS</span></button>
+          <button class="type-btn" onclick="selectType('regular',this)"><span class="tb-icon">🏦</span><span class="tb-label">Regular Cheque</span></button>
+          <button class="type-btn" onclick="selectType('wbfn',this)"><span class="tb-icon">🏛️</span><span class="tb-label">WBFN Cheque</span></button>
+          <button class="type-btn" onclick="selectType('noncust',this)"><span class="tb-icon">🚫</span><span class="tb-label">Non-Customer</span></button>
+        </div>
+
+        <div class="flow-area">
+          <div class="flow-placeholder" id="flow-placeholder">Select a transaction type above to load the checklist</div>
+
+          <!-- GOV CANADA -->
+          <div class="flow-content" id="flow-govcan">
+            <div class="callout amber">
+              <div class="callout-icon">⚠️</div>
+              <div class="callout-body">
+                <div class="callout-title">Cannot refuse: legal obligation</div>
+                <div class="callout-text">If the client presents 2 pieces of current ID, one being photo ID, a Government of Canada cheque cannot be refused regardless of whether they hold an account with us. Verify, apply hold direction where applicable, and document.</div>
+              </div>
+            </div>
+            <div class="steps">
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">1</div>
+                <div class="step-body"><div class="step-tag tag-req">Required</div><div class="step-title">Verify by phone before anything else</div><div class="phone-chip">1-866-552-8034</div></div>
+                <div class="step-check"></div>
+              </div>
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">2</div>
+                <div class="step-body"><div class="step-tag tag-req">Required</div><div class="step-title">Review 2 pieces of current ID, one must be photo ID</div><div class="step-sub">Update contact info on file if they are an account holder</div></div>
+                <div class="step-check"></div>
+              </div>
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <div class="step-tag tag-judge">Judgment</div>
+                  <div class="step-title">Account holder? Review account and decide on hold</div>
+                  <div class="hold-row"><span class="hpill g">Under $1,700: no hold required</span><span class="hpill r">Over $1,700: hold must be placed</span></div>
+                  <div class="inline-note">No account: proceed to cash, no hold applies. Account holder: check balance, history, LOC, relationship. See discretion panel.</div>
+                </div>
+                <div class="step-check"></div>
+              </div>
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">4</div>
+                <div class="step-body"><div class="step-tag tag-req">Required</div><div class="step-title">Obtain authorization if needed</div><div class="step-sub">Before proceeding, not after</div></div>
+                <div class="step-check"></div>
+              </div>
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">5</div>
+                <div class="step-body"><div class="step-tag tag-req">Required</div><div class="step-title">Document fully</div><div class="step-sub">What was requested, verified, hold decision and why, ID reviewed, authorization, any follow-up</div></div>
+                <div class="step-check"></div>
+              </div>
+            </div>
+            <div class="callout green" style="margin-top:8px;">
+              <div class="callout-icon">💬</div>
+              <div class="callout-body"><div class="callout-title">Opportunity: talk about banking with PHT</div><div class="callout-text">If the client does not have an account with us, this is a natural opening. Direct deposit means no trips to cash cheques and immediate access to funds.</div></div>
+            </div>
+            <div class="flow-footer"><button class="reset-btn" onclick="resetFlow('govcan')">Reset checklist</button></div>
+          </div>
+
+          <!-- CPP/OAS -->
+          <div class="flow-content" id="flow-cppoas">
+            <div class="steps">
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">1</div>
+                <div class="step-body"><div class="step-tag tag-req">Required</div><div class="step-title">Confirm client holds an account with us</div><div class="step-sub">If not a customer, transaction does not proceed</div></div>
+                <div class="step-check"></div>
+              </div>
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">2</div>
+                <div class="step-body"><div class="step-tag tag-req">Required</div><div class="step-title">Verify by phone before proceeding</div><div class="phone-chip">1-866-552-8034</div></div>
+                <div class="step-check"></div>
+              </div>
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">3</div>
+                <div class="step-body"><div class="step-tag tag-req">Required</div><div class="step-title">Review ID and confirm contact info on file</div><div class="step-sub">2 pieces of ID where required</div></div>
+                <div class="step-check"></div>
+              </div>
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">4</div>
+                <div class="step-body">
+                  <div class="step-tag tag-judge">Judgment</div>
+                  <div class="step-title">No hold required, but still review the account</div>
+                  <div class="hold-row"><span class="hpill g">CPP / OAS: no hold required</span></div>
+                  <div class="inline-note">If account is in negative standing, use judgment and seek authorization before proceeding without a hold.</div>
+                </div>
+                <div class="step-check"></div>
+              </div>
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">5</div>
+                <div class="step-body"><div class="step-tag tag-req">Required</div><div class="step-title">Obtain authorization if needed</div></div>
+                <div class="step-check"></div>
+              </div>
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">6</div>
+                <div class="step-body"><div class="step-tag tag-req">Required</div><div class="step-title">Document fully</div><div class="step-sub">What was requested, verified, hold decision and why, ID reviewed, authorization, any follow-up</div></div>
+                <div class="step-check"></div>
+              </div>
+            </div>
+            <div class="flow-footer"><button class="reset-btn" onclick="resetFlow('cppoas')">Reset checklist</button></div>
+          </div>
+
+          <!-- REGULAR -->
+          <div class="flow-content" id="flow-regular">
+            <div class="steps">
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">1</div>
+                <div class="step-body"><div class="step-tag tag-req">Required</div><div class="step-title">Confirm client holds an account with us</div><div class="step-sub">If not a customer, transaction does not proceed</div></div>
+                <div class="step-check"></div>
+              </div>
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">2</div>
+                <div class="step-body"><div class="step-tag tag-req">Required</div><div class="step-title">Review ID and confirm contact info on file</div><div class="step-sub">2 pieces of ID where required</div></div>
+                <div class="step-check"></div>
+              </div>
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">3</div>
+                <div class="step-body">
+                  <div class="step-tag tag-judge">Judgment</div>
+                  <div class="step-title">Review the full account before deciding on a hold</div>
+                  <div class="inline-note">Check: balance vs. cheque amount, transaction history, average balances, available LOC, overall relationship, account standing. See discretion panel. Document the reasoning.</div>
+                </div>
+                <div class="step-check"></div>
+              </div>
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">4</div>
+                <div class="step-body"><div class="step-tag tag-req">Required</div><div class="step-title">Obtain authorization if needed</div><div class="step-sub">Before proceeding, not after</div></div>
+                <div class="step-check"></div>
+              </div>
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">5</div>
+                <div class="step-body"><div class="step-tag tag-req">Required</div><div class="step-title">Document fully</div><div class="step-sub">What was requested, hold decision and why, ID reviewed, authorization, any follow-up</div></div>
+                <div class="step-check"></div>
+              </div>
+            </div>
+            <div class="flow-footer"><button class="reset-btn" onclick="resetFlow('regular')">Reset checklist</button></div>
+          </div>
+
+          <!-- WBFN -->
+          <div class="flow-content" id="flow-wbfn">
+            <div class="steps">
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">1</div>
+                <div class="step-body"><div class="step-tag tag-req">Required</div><div class="step-title">Confirm client holds an account with us</div><div class="step-sub">If not a customer, transaction does not proceed</div></div>
+                <div class="step-check"></div>
+              </div>
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">2</div>
+                <div class="step-body">
+                  <div class="step-tag tag-req">Required</div>
+                  <div class="step-title">Verify by phone with WFN Finance Department</div>
+                  <div class="phone-chip">250-769-4999</div>
+                  <div class="step-sub" style="margin-top:4px;">Mon-Fri 8:30am to 4:30pm. If unreachable, do not proceed without authorization.</div>
+                </div>
+                <div class="step-check"></div>
+              </div>
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">3</div>
+                <div class="step-body"><div class="step-tag tag-req">Required</div><div class="step-title">Review ID and confirm contact info on file</div><div class="step-sub">2 pieces of ID where required</div></div>
+                <div class="step-check"></div>
+              </div>
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">4</div>
+                <div class="step-body">
+                  <div class="step-tag tag-judge">Judgment</div>
+                  <div class="step-title">No hold required once verified, still review account standing</div>
+                  <div class="hold-row"><span class="hpill g">Verified by phone: no hold required</span></div>
+                  <div class="inline-note">If account is in negative standing, use judgment and seek authorization before waiving any hold.</div>
+                </div>
+                <div class="step-check"></div>
+              </div>
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">5</div>
+                <div class="step-body"><div class="step-tag tag-req">Required</div><div class="step-title">Obtain authorization if needed</div><div class="step-sub">Before proceeding, not after</div></div>
+                <div class="step-check"></div>
+              </div>
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">6</div>
+                <div class="step-body"><div class="step-tag tag-req">Required</div><div class="step-title">Document fully</div><div class="step-sub">What was requested, verified, WFN Finance confirmed, ID reviewed, authorization, any follow-up</div></div>
+                <div class="step-check"></div>
+              </div>
+            </div>
+            <div class="flow-footer"><button class="reset-btn" onclick="resetFlow('wbfn')">Reset checklist</button></div>
+          </div>
+
+          <!-- NON-CUSTOMER -->
+          <div class="flow-content" id="flow-noncust">
+            <div class="callout red">
+              <div class="callout-icon">🚫</div>
+              <div class="callout-body"><div class="callout-title">Transaction does not proceed</div><div class="callout-text">Cheques cannot be cashed for non-customers. The individual must hold an account with us.</div></div>
+            </div>
+            <div class="steps" style="margin-top:8px;">
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">1</div>
+                <div class="step-body"><div class="step-tag tag-req">Required</div><div class="step-title">Advise the individual the transaction cannot proceed</div></div>
+                <div class="step-check"></div>
+              </div>
+              <div class="step" onclick="toggleStep(this)">
+                <div class="step-num">2</div>
+                <div class="step-body"><div class="step-tag tag-req">Required</div><div class="step-title">Note the interaction</div><div class="step-sub">What was requested and why it could not proceed</div></div>
+                <div class="step-check"></div>
+              </div>
+            </div>
+            <div class="flow-footer"><button class="reset-btn" onclick="resetFlow('noncust')">Reset checklist</button></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- DISCRETION PANEL -->
+    <div class="disc-panel">
+      <div class="disc-panel-hdr">Before Every Hold Decision</div>
+      <div class="disc-inner">
+        <div class="disc-item">
+          <div class="di-head">Account balance vs. cheque amount</div>
+          <div class="di-body">Where the balance significantly exceeds the cheque, a full hold may not be warranted.</div>
+          <div class="di-eg">$900 cheque on a $70,000 account. A full hold is difficult to justify.</div>
+        </div>
+        <div class="disc-item">
+          <div class="di-head">Transaction history and average balances</div>
+          <div class="di-body">Review what regularly comes in, average balances, and how the account behaves over time.</div>
+          <div class="di-eg">Ex: Client deposits a $2,500 payroll cheque from the same employer monthly. Account consistently carries $8,000 to $12,000. Review current standing before deciding on the hold. History informs the decision. It does not replace the assessment.</div>
+        </div>
+        <div class="disc-item">
+          <div class="di-head">Available credit products</div>
+          <div class="di-body">A Line of Credit with sufficient available balance to cover the cheque is a relevant factor.</div>
+          <div class="di-eg">$5,000 cheque, $20K available on LOC, partial or no hold may be reasonable.</div>
+        </div>
+        <div class="disc-item">
+          <div class="di-head">Overall deposit relationship</div>
+          <div class="di-body">Clients with significant balances or investments here carry a different risk profile.</div>
+          <div class="di-eg">Substantial GICs or term deposits, factor this into the assessment.</div>
+        </div>
+        <div class="disc-item">
+          <div class="di-head">Account in negative standing</div>
+          <div class="di-body">A hold is appropriate and necessary. Do not waive without authorization and documentation.</div>
+          <div class="di-eg">Account is overdrawn, hold applies regardless of cheque type or relationship.</div>
+        </div>
+        <div class="disc-always">
+          <div class="da-label">Always document</div>
+          <p>Whether a hold is placed, partial, or waived, note the reasoning. That note is what supports the decision.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- INFO ROW -->
+  <div class="info-row">
+    <div class="info-card">
+      <div class="info-card-hdr">What Every Note Must Include</div>
+      <div class="info-card-body">
+        <ul class="check-list">
+          <li>What the client requested</li>
+          <li>What was verified and how</li>
+          <li>Hold placed, partial, or waived, and why</li>
+          <li>Any accommodation and the basis for it</li>
+          <li>ID reviewed or updated (2 pieces where required)</li>
+          <li>Contact information confirmed or updated</li>
+          <li>Authorization obtained and from whom</li>
+          <li>Anything the next staff member needs to know</li>
+        </ul>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-hdr">Additional Requirements</div>
+      <div class="info-card-body">
+        <div class="info-block">
+          <div class="info-block-title">Refusal Form 735</div>
+          <p>Where an account holder refuses the required process or a transaction cannot proceed, Refusal Form 735 must be completed where applicable and retained on file. Applies to account holders only, not non-customers.</p>
+        </div>
+        <div class="info-block">
+          <div class="info-block-title">Account-Specific Approaches</div>
+          <p>Where any account-level approach has been confirmed at the branch, all verification, documentation, and authorization requirements remain fully in place. A branch-level discussion does not replace or waive any step.</p>
+        </div>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="info-card-hdr">Verification Numbers</div>
+      <div class="info-card-body">
+        <div class="info-block">
+          <div class="info-block-title">Government of Canada / CPP / OAS</div>
+          <table class="vtable">
+            <tr><th>Type</th><th>Number</th></tr>
+            <tr><td>Gov of Canada</td><td class="vc">1-866-552-8034</td></tr>
+            <tr><td>CPP / OAS</td><td class="vc">1-866-552-8034</td></tr>
+          </table>
+        </div>
+        <div class="info-block">
+          <div class="info-block-title">Westbank First Nation (WBFN)</div>
+          <table class="vtable">
+            <tr><th>Department</th><th>Number</th></tr>
+            <tr><td>WFN Finance</td><td class="vc">250-769-4999</td></tr>
+          </table>
+          <p style="font-size:11px; color:var(--muted); margin-top:6px;">Mon-Fri 8:30am to 4:30pm. If unreachable, do not proceed without authorization.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICE STRIP -->
+  <div class="service-strip">
+    <div class="service-hdr">💬 &nbsp;Did you talk about these options with the client?</div>
+    <div class="service-grid">
+      <div class="service-item" onclick="toggleService(this)">
+        <div class="svc-check"></div>
+        <div><div class="svc-title">Direct Deposit</div><div class="svc-sub">For clients receiving regular payments by cheque: payroll, government benefits, band payments, direct deposit means funds available immediately, no hold, no branch visit. Note the outcome in the file.</div></div>
+      </div>
+      <div class="service-item" onclick="toggleService(this)">
+        <div class="svc-check"></div>
+        <div><div class="svc-title">Wire Transfer / EFT</div><div class="svc-sub">For clients or businesses making or receiving larger payments, wire transfer or EFT is a fast, secure, hold-free alternative. Particularly relevant for WBFN and business clients with frequent or high-value transactions.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCOUNTABILITY -->
+  <div class="acct-row">
+    <div class="acct-card blue">
+      <span class="acct-icon">🔐</span>
+      <div class="acct-role">Processing Staff</div>
+      <p>Accountable for every transaction under their own login, including verification, hold decisions, documentation, and working within their Letter of Authority.</p>
+    </div>
+    <div class="acct-card green">
+      <span class="acct-icon">✅</span>
+      <div class="acct-role">Authorizing Staff</div>
+      <p>Responsible for reviewing the transaction before signing off. Authorization is not a formality. Approving carries accountability for having assessed it correctly.</p>
+    </div>
+    <div class="acct-card amber">
+      <span class="acct-icon">📌</span>
+      <div class="acct-role">All Staff</div>
+      <p>Prior practice, memory, or verbal understanding does not override documented process. When uncertain, seek direction before proceeding.</p>
+    </div>
+  </div>
+
+
+</div>
+<script>
+  function selectType(type, btn) {
+    document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('flow-placeholder').style.display = 'none';
+    document.querySelectorAll('.flow-content').forEach(f => f.classList.remove('show'));
+    document.getElementById('flow-' + type).classList.add('show');
+  }
+  function toggleStep(el) {
+    if (el.classList.contains('no-tick')) return;
+    el.classList.toggle('done');
+    const c = el.querySelector('.step-check');
+    if (c) c.textContent = el.classList.contains('done') ? '✓' : '';
+  }
+  function toggleService(el) {
+    el.classList.toggle('done');
+    const c = el.querySelector('.svc-check');
+    if (c) c.textContent = el.classList.contains('done') ? '✓' : '';
+  }
+  function resetFlow(type) {
+    document.querySelectorAll('#flow-' + type + ' .step').forEach(s => {
+      s.classList.remove('done');
+      const c = s.querySelector('.step-check');
+      if (c) c.textContent = '';
+    });
+  }
+</script>
+</body>
+</html>
